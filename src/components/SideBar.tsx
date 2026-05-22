@@ -12,23 +12,10 @@ type SideBarRoute = {
   url: Route;
 };
 
-// Todo clean this up
 const sideBarRoutes: SideBarRoute[] = [
-  {
-    title: 'Home',
-    icon: 'home',
-    url: '/',
-  },
-  {
-    title: 'Settings',
-    icon: 'cog',
-    url: '/settings',
-  },
-  {
-    title: 'You',
-    icon: 'user',
-    url: '/you',
-  },
+  {title: 'Home', icon: 'home', url: '/'},
+  {title: 'Settings', icon: 'cog', url: '/'},
+  {title: 'You', icon: 'user', url: '/'},
 ];
 
 export default function SideBar(_props: BottomTabBarProps) {
@@ -44,5 +31,18 @@ export default function SideBar(_props: BottomTabBarProps) {
 const styles = StyleSheet.create({
   sidebar: {
     width: SIDEBAR_WIDTH,
+    height: '100%',
+    backgroundColor: '#fff',
+    borderRightWidth: 1,
+    borderColor: '#eee',
+    paddingTop: 40,
+    alignItems: 'center',
+    position: 'absolute',
+  },
+  tabItem: {
+    width: '100%',
+    height: SIDEBAR_WIDTH,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
