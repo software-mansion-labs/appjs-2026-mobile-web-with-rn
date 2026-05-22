@@ -1,0 +1,30 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+@import 'nativewind/theme';
+
+@theme {
+  --color-surface: #ffffff;
+  --color-text: #222222;
+  --color-text-muted: #777777;
+
+  --color-tier-free: #888888;
+  --color-tier-premium: #ff5500;
+  --color-tier-pro: #7b3fe4;
+
+  --color-tier-bg-free: #f0f0f0;
+  --color-tier-bg-premium: #ffe6d6;
+  --color-tier-bg-pro: #efe5fb;
+
+  --spacing-xs: 4px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --breakpoint-sm: 600px;
+}
