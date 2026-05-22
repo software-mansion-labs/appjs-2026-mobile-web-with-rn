@@ -6,8 +6,7 @@ export function FlatList<T>({style, ...rest}: FlatListProps<T>) {
   return (
     <RNFlatList
       {...(rest as RNFlatListProps<T>)}
-      // Todo fix TS
-      contentContainerStyle={style}
+      contentContainerStyle={style as RNFlatListProps<T>['style']}
     />
   );
 }
