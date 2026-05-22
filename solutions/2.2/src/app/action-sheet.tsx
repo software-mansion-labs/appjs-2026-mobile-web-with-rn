@@ -5,10 +5,7 @@ import {Menu} from '@/components/Menu';
 export default function ActionSheetScreen() {
   return (
     <View style={styles.container}>
-      <Menu
-        identity="bottom sheet"
-        onClose={() => router.back()}
-      />
+      <Menu onClose={() => router.back()} />
     </View>
   );
 }

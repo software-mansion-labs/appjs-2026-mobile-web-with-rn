@@ -1,16 +1,11 @@
-import {useRouter} from 'expo-router';
 import {Platform, Pressable, StyleSheet, Text, View} from 'react-native';
 
-export function Menu({identity, onClose}: {identity: string; onClose: () => void}) {
-  const router = useRouter();
-
+export function Menu({onClose}: {onClose: () => void}) {
   const items = [
     {
       label: 'Add activity',
       onPress: () => {
         onClose();
-        // Todo: remove this and update excercise
-        router.push('/add-activity');
       },
     },
   ];

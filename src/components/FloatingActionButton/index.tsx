@@ -22,10 +22,7 @@ export function FloatingActionButton() {
       >
         {visible && (
           <View style={styles.card}>
-            <Menu
-              identity="popover"
-              onClose={() => setVisible(false)}
-            />
+            <Menu onClose={() => setVisible(false)} />
           </View>
         )}
         <Pressable

@@ -391,12 +391,13 @@ In this section we'll build the **Add Activity** screen using react-strict-dom (
 
 ### Exercise 5.1: Scaffold the Add Activity modal screen
 
-We'll start by creating the screen and rendering a heading with RSD primitives instead of React Native ones. This screen is already wired up to the FAB's menu.
+We'll start by creating the screen and rendering a heading with RSD primitives instead of React Native ones.
 
 **TODOs**
 
 1. Create `src/app/add-activity.tsx` and export a default `AddActivityScreen` component
    - Register it in `src/app/_layout.tsx` as a modal `Stack.Screen` with the title `'New activity'`
+   - Edit `src/components/Menu.tsx` to navigate to that screen on `Add activity` button click
 1. Add a screen description (e.g., `This screen allows you to add a new exercise!`)
    - Use `html.div`, `html.h1`, etc. from `react-strict-dom` and `css.create` for styles instead of React Native primitives
    - When styling, use CSS variables (react-strict-dom supports them!) defined in `src/config/vars.css.ts`
