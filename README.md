@@ -30,21 +30,24 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm run web
    ```
 
+**NOTE: if at any point you're stuck, check `/solutions` directory.**
+
 ## Section 1: Navigation basics
 
-Throughout this and upcoming exercises we will be using `expo-router`. While it may be useful or sometimes even required to write more custom code using `react-navigation` directly it takes much more time and work.
+Throughout this and upcoming exercises we will be using `expo-router`. While it may be useful or sometimes even required to write more custom code using `react-navigation` directly, it takes much more time and work.
 
 ### Exercise 1.1: Basic screens setup
 
-The initial Screen that a user will land in our app is `/src/app/index.tsx`.
+The initial screen that a user will land in our app is `/src/app/index.tsx`.
 
-Let's add some more screens. We want to add a dynamic screen which will accept an id and point to a specific activity. Also, we want some static screens for the Settings of the app.
+Let's add some more screens. We want to add a dynamic screen which will accept an id and point to a specific activity. Also, we want some static screens for the settings of the app.
 
 **TODOs**
 
 1. Add a screen with a route `/activity/:activityId` and make sure it's dynamic. To do that open the app in web version, and try changing the url with different activity ids - `/activity/act111` - you should see different content
-1. Add a screen with a route `/settings` and then 2 sub-routes: `account` and `notifications`
-1. Use existing components inside `/src/components` to render some basic content:
+   1. Hint: look at docs https://docs.expo.dev/router/basics/notation/#types-of-route-notation
+2. Add a screen with a route `/settings` and then 2 sub-routes: `account` and `notifications`
+3. Use existing components inside `/src/components` to render some basic content:
    - `SettingsCard` will provide a list of settings
    - `AccountCard` and `NotificationSettingsCard` can be used as content of these pages
 
@@ -52,18 +55,20 @@ Here's the route setup we expect:
 
 1. `/` - Home screen - the activity list
    1. `/activity/:activityId` - single activity screen
-1. `/settings` - main settings screen
+2. `/settings` - main settings screen
    1. `/settings/account` - account settings
-   1. `/settings/notifications` - notification settings
+   2. `/settings/notifications` - notification settings
 
-Now we need to add some basic navigation to be able to look at the activity and settings screens.
+Now we have something resembling a more real-life app.
+Next step is to add some basic navigation, so that we're able to look and navigate to new screens.
 
 **TODOs**
-!FIXME!: use `Link` from expo instead of Pressable
 
-1. Inside `<ActivityList />` component use `Pressable` to navigate user to `/activity/:activityId` route. Whenever a user clicks on a list item, they should see a single activity screen.
-1. Modify `SettingsCard` so that appropriate buttons navigate to `/settings/account` and `/settings/notifications`
-1. On web, it is very easy to modify the current URL via the browser bar. What happens when someone tries to access a non-existing activity id?  
+1. Inside `<ActivityList />` component use [`Link`](https://docs.expo.dev/versions/latest/sdk/router/link/) from `expo-router` to navigate user to `/activity/:activityId` route. Whenever a user clicks on a list item, they should see a single activity screen.
+   - On web, `Link` renders a real `<a href>` — users get right-click → "Open in new tab", hover URL preview, and proper accessibility for free.
+   - On native, `Link` is a tappable `Pressable` under the hood, so behavior matches what you would have written by hand.
+2. Modify `SettingsCard` so that the Profile and Notifications rows navigate to `/settings/account` and `/settings/notifications` using `Link`. The Units row can be left as-is.
+3. On web, it is very easy to modify the current URL via the browser bar. What happens when someone tries to access a non-existing activity id?  
     We should ensure that if activity id is missing or incorrect, the app will still work and display a useful message to the user. You can use existing `NotFoundMessage` component to achieve that.  
    **Note** that non-existing item data is different from non-existing route.  
     To test this on mobile simulator or emulator you can use these commands:
@@ -73,9 +78,12 @@ Now we need to add some basic navigation to be able to look at the activity and 
    ```
 
 <details>
-<summary>Hint</summary>
+<summary>Hint — Link vs useRouter</summary>
 
-Use `useRouter` hook from `expo-router` for navigation between the views: https://docs.expo.dev/router/basics/navigation/
+`expo-router` gives you two complementary navigation primitives. Both make sense in different scenarios:
+
+- [`<Link href="/x">`](https://docs.expo.dev/versions/latest/sdk/router/link/) - declarative. Best for lists, sidebars, and any "tap-to-go-somewhere" UI. It compiles to `<a href>` on web.
+- [`useRouter()`](https://docs.expo.dev/router/basics/navigation/) - imperative. Use for `router.back()`, conditional/computed redirects, or navigation triggered by non-tap events (e.g. form-submit success). You will need this for later exercises.
 
 </details>
 
@@ -83,22 +91,26 @@ Use `useRouter` hook from `expo-router` for navigation between the views: https:
 
 Mobile apps usually have a tab navigator at the bottom of the screen with anywhere between 3 - 5 buttons there. Let's see how this might work in a cross-platform app.
 
+Following the Expo docs, we'll put all tab routes inside a `(tabs)` and make sure all other screens still work. For some we will need to add more Stack navigators, to keep routes grouping.
+You can consult the docs: https://docs.expo.dev/router/advanced/tabs/#get-started-with-javascript-tabs
+
 **TODOs**
 
-1. Add a new screen `/src/app/you.tsx` — for now just render a placeholder `<Text>` saying "You" (we'll fill it in later)
-1. In the root layout, change the stack to a tab navigator with icons for `Home`, `You` and `Settings`.
-   - You can use [expo-vector-icons](https://docs.expo.dev/guides/icons/) to get icons for the tabs !FIXME! - perhaps use swm nano-icons
-1. Settings tab has nested routes, right now each screen is displayed as a separate tab. Let's add a stack navigator inside settings directory to display all the nested routes in a single tab.
-   - Create a new `_layout.tsx` file in `/src/app/settings` directory and render a stack navigator
-1. In a similar manner we need to group our "Home" screen `/` with `/activity/[activityId]` using another stack navigator, so that a single activity will be displayed under Home tab
-   - Create a new directory called `(home)` using the expo-router [route group syntax](https://docs.expo.dev/router/basics/notation/#parentheses)
-   - Create a new `_layout.tsx` file in `/(home)` directory and render a stack navigator
-   - Move `index.tsx` and the `activity` directory (both created in 1.1) inside `(home)`, then delete the originals from `src/app/` - expo-router will conflict if both `src/app/index.tsx` and `src/app/(home)/index.tsx` exist, since route groups are transparent and both resolve to `/`
-1. On web, especially on large screens, bottom tab navigator is not a good fit. Let's change it to a side-bar displayed on the left side of the screen.
-   - Edit `/src/components/SideBar.tsx` to display a side bar with the same icons as the tab navigator
-   - Display the `SideBar` component in the root layout conditionally based on the screen size and platform (use `useWindowDimensions` and `Platform` from `react-native`)
+1. Create a `(tabs)` directory at `/src/app/(tabs)`, and add a `(tabs)/_layout.tsx` rendering a `<Tabs>` navigator with icons for `Home`, `You` and `Settings`.
+   - You can use [expo-vector-icons](https://docs.expo.dev/guides/icons/) to get icons for the tabs.
+   - Leave the root `src/app/_layout.tsx` as-is — `(tabs)` will be picked up as a child route of the root `Stack`.
+2. Add a new screen `/src/app/(tabs)/you.tsx` — for now just render a placeholder `<Text>` saying "You" (we'll fill it in later).
+3. Move the `settings` directory from `/src/app/settings` to `/src/app/(tabs)/settings`. Right now each settings screen is displayed as a separate tab — let's add a stack navigator inside the settings directory to display all the nested routes in a single tab.
+   - Create another `_layout.tsx` file, this time in `/src/app/(tabs)/settings` directory and render a stack navigator
+4. In a similar manner we need to group our "Home" screen (`/`) with `/activity/[activityId]` using another stack navigator, so that a single activity will be displayed under the Home tab.
+   - Create a new directory `/src/app/(tabs)/(home)`
+   - Create a new `_layout.tsx` file in `/src/app/(tabs)/(home)` directory and render a stack navigator
+   - Move main `index.tsx` and the `activity` directory (created in 1.1) from `/src/app/` into `/src/app/(tabs)/(home)/`, then delete the originals. Expo-router will conflict if both `src/app/index.tsx` and `src/app/(tabs)/(home)/index.tsx` exist, since route groups are transparent and both resolve to `/`
+5. On web, especially on large screens, bottom tab navigator is not a good fit. Let's change it to a sidebar displayed on the left side of the screen.
+   - Edit `/src/components/SideBar.tsx` to display a sidebar with the same icons as the tab navigator. Use `Link` from `expo-router` for each sidebar item.
+   - Display the `SideBar` component in `(tabs)/_layout.tsx` conditionally based on the screen size and platform (use `useWindowDimensions` and `Platform` from `react-native`)
    - You might need to modify `tabBar` and `screenOptions.sceneStyle` props to account for the sidebar width
-   - _An alternative_ approach is to use `sceneStyle.tabBarPosition: "left"` to display the tab bar on the left side of the screen but you have less control over the styling.
+   - _An alternative_ approach is to use `sceneStyle.tabBarPosition: "left"` to display the tab bar on the left side of the screen, but you have less control over the styling.
 
 ### Exercise 1.3: Split navigation
 
@@ -121,7 +133,7 @@ Like so:
    - _Suggestion:_ you can combine these two checks (width + Platform) in a new custom hook (ex: `useIsWideWeb()`) as we will reuse this logic in the next step
    - On screens lower than 800px users should get the unchanged activity view, but when they're on wider screens - they should see a split view: activity view as main content and list of activities on the left
    - Use `<WithSidePanel>` inside `[activityId].tsx`
-1. Modify `(home)/index.tsx` - there is no need for this view on web, since we always show `ActivityList` as a side panel:
+2. Modify `(tabs)/(home)/index.tsx` - there is no need for this view on web, since we always show `ActivityList` as a side panel:
    - Whenever a user enters `/` on web, we will redirect them to `/activity/[activityId]`
    - Use the same check that was used in previous point - `useWindowDimensions()` and/or `Platform.OS` to perform the redirect
    - The redirect can be done via `<Redirect />` component, or imperatively via `useRouter()`. We will have to get all activities data to grab a correct id of one of them (for example 1st one) and use it to create the redirect route
@@ -139,14 +151,14 @@ In this section we'll take the `FloatingActionButton` and give it two completely
 
 Both versions render the same `<Menu>` component — only the wrapper differs.
 
-### Exercise 2.1: Mount the FAB at the root of the tabstack
+### Exercise 2.1: Mount the FAB at the root of the tabs tack
 
 The `FloatingActionButton` component already exists at `src/components/FloatingActionButton/index.tsx`, but it isn't rendered anywhere yet.
 
 **TODOs**
 
-1. Render the FAB at the `RootLayout`
-1. Run the app on web and on mobile — the same popover shows up on both. On web the popover fits the layout, but on mobile users expect a bottom sheet, which feels more native.
+1. Render the FAB at the root layout, next to the Stack navigatior
+2. Run the app on web and on mobile — the same popover shows up on both. On web the popover fits the layout, but on mobile users expect a bottom sheet, which feels more native.
 
 ### Exercise 2.2: Make the mobile experience platform-specific
 
@@ -155,11 +167,10 @@ A much better mobile experience would be to show a native bottom sheet instead o
 **TODOs**
 
 1. Add an `/action-sheet` screen at the top level — it should render the same `<Menu>` the popover uses
-1. Add a mobile-only implementation of the FAB so that web keeps the popover and mobile pushes to the new `/action-sheet` route
-1. Notice that clicking the FAB on mobile opens a completely new screen, not a bottom sheet. We need to register the screen as a native bottom sheet.
-   - To make it appear above the TabBar, move the entire `src/app` content (skip the newly added `action-sheet.tsx`) into a tabs directory (`src/app/(tabs)`)
-   - Create a new `src/app/_layout.tsx` rendering a stack navigator with tabs
-   - Register `/action-sheet` as a native bottom sheet screen
+2. Add a mobile-only implementation of the FAB so that web keeps the popover and mobile pushes to the new `/action-sheet` route
+   - You'll likely need to reset metro for it to pick up the new implementation (`npm run start -- --reset-cache`)
+3. Notice that clicking the FAB on mobile opens a completely new screen, not a bottom sheet. We need to register the screen as a native bottom sheet.
+   - Register `/action-sheet` as a native bottom sheet screen next to `(tabs)` screen at the root stack navigator
 
 <details>
 <summary>Hint — splitting per platform</summary>
@@ -177,17 +188,17 @@ The `Stack.Screen` for `action-sheet` accepts `presentation: 'formSheet'`, plus 
 
 ### Exercise 2.3: Use a truly native tab bar on mobile
 
-The `Tabs` component from `expo-router` renders a JS-driven tab bar — it works everywhere, but mobile users (may|could) expect a more native feeling. `expo-router` ships an `unstable-native-tabs` module that wraps the platform's native tab bar and lets us render a native tab bar inside React Native app.
+The `Tabs` component from `expo-router` renders a JS-driven tab bar — it works everywhere, but mobile users (may/could) expect a more native feeling. `expo-router` ships an `unstable-native-tabs` module that wraps the platform's native tab bar and lets us render a native tab bar inside React Native app.
 
 We'll reuse the same `.native.tsx` / `.tsx` split we used for the FAB in 2.2.
 
 **TODOs**
 
 1. Add a mobile-only tab layout at `src/app/(tabs)/_layout.native.tsx` using `NativeTabs` from `expo-router/unstable-native-tabs` — web will continue to use the existing `_layout.tsx` with its sidebar logic untouched
-1. Register a `NativeTabs.Trigger` for each of `(home)`, `settings`, and `you`. Give each one a `NativeTabs.Trigger.Label` and a `NativeTabs.Trigger.Icon`
+2. Register a `NativeTabs.Trigger` for each of `(home)`, `settings`, and `you`. Give each one a `NativeTabs.Trigger.Label` and a `NativeTabs.Trigger.Icon`
    - Use the `sf` prop to set iOS SF Symbols (e.g. `house.fill`, `gearshape.fill`, `person.fill`)
    - Use the `md` prop to set Android Material icons (e.g. `home`, `settings`, `person`)
-1. Style the tab bar to match the brand color used on web (`#FF5500`):
+3. Style the tab bar to match the brand color used on web (`#FF5500`):
    - `tintColor` and `iconColor`/`labelStyle` control the selected vs. default colors
    - `rippleColor` and `indicatorColor` control the Android touch feedback and selection indicator
 
@@ -289,7 +300,9 @@ Each of these libraries offers a slightly different API and approach to styling.
 The reference component lives at `src/components/SubscriptionTierCard.tsx` and uses plain `StyleSheet`.
 Design tokens are configured for each library (colors, spacing, radius) and should be used instead of raw values.
 Main goal of this exercise is to re-implement the same visuals and interactions using each library's recommended patterns, so you can compare the developer experience and APIs.
-You can find how `SubscriptionTierCard` is used in `src/app/you.tsx` - make sure to keep the same API (`SubscriptionTierCardProps`) for all three implementations so they are interchangeable.
+
+Start with adding `SubscriptionTierCard` to `src/app/(tabs)/you.tsx` so you have a reference to compare your implementations to.
+Notice that the card has three variants (Basic, Pro, Enterprise) with different colors, and an action button with hover and press states. On wider screens, the button changes position and size.
 
 ### Exercise 4.1: Tamagui
 
@@ -383,7 +396,7 @@ Docs: https://www.unistyl.es/v3/references/breakpoints/
 
 </details>
 
-## Section 5: Universal styling with react-strict-dom
+## Section 5: Cross-platform interfaces with react-strict-dom
 
 [`react-strict-dom`](https://facebook.github.io/react-strict-dom/) lets you write web-standard JSX — `html.div`, `html.input`, `css.create` — that compiles to native views on iOS/Android and real DOM elements on web.
 
@@ -391,16 +404,17 @@ In this section we'll build the **Add Activity** screen using react-strict-dom (
 
 ### Exercise 5.1: Scaffold the Add Activity modal screen
 
-We'll start by creating the screen and rendering a heading with RSD primitives instead of React Native ones. This screen is already wired up to the FAB's menu.
+We'll start by creating the screen and rendering a heading with RSD primitives instead of React Native ones.
 
 **TODOs**
 
 1. Create `src/app/add-activity.tsx` and export a default `AddActivityScreen` component
    - Register it in `src/app/_layout.tsx` as a modal `Stack.Screen` with the title `'New activity'`
-1. Add a screen description (e.g., `This screen allows you to add a new exercise!`)
+   - Edit `src/components/Menu.tsx` to navigate to that screen on `Add activity` button click
+2. Add a screen description (e.g., `This screen allows you to add a new exercise!`)
    - Use `html.div`, `html.h1`, etc. from `react-strict-dom` and `css.create` for styles instead of React Native primitives
    - When styling, use CSS variables (react-strict-dom supports them!) defined in `src/config/vars.css.ts`
-1. Tap the FAB on web and on mobile — the modal should slide up and show your heading on both platforms
+3. Tap the FAB on web and on mobile — the modal should slide up and show your heading on both platforms
 
 ### Exercise 5.2: External link with `html.a`
 
@@ -411,7 +425,7 @@ Next, add a subtitle with a link pointing users to some extra reading. This is t
 1. Add a subtitle paragraph (e.g., `Not sure which activity to pick? Learn more about activity types`) with a link to the list of exercises (https://en.wikipedia.org/wiki/List_of_exercise_activities) using `html.a`
    - Try tapping this link in the app and see what happens. On native `html.a` compiles to a `<Text>` node and `href` is silently ignored
    - Fix: replace `href` with `onClick` + `Linking.openURL` from `react-native`
-1. Notice that the link is unstyled on web. Define styles using `css.create` (e.g. `cursor`, `color`, and `textDecorationLine`)
+2. Notice that the link is unstyled on web. Define styles using `css.create` (e.g. `cursor`, `color`, and `textDecorationLine`)
 
 ### Exercise 5.3: Activity-type chips with `FlatList`
 
@@ -425,9 +439,10 @@ The data lives in `ACTIVITY_TYPES` at `src/libs/data/activityTypes.ts`, and two 
 **TODOs**
 
 1. Render the chip row in your screen using `<FlatList>` with `ActivityTypeItem` as the item, fed from `ACTIVITY_TYPES`
-1. Pass a `style` prop to `<FlatList>` with `display: 'flex'`, `backgroundColor`, `gap`, `padding`, and `borderRadius` for the chip row
-   - On web everything works as expected. But on native — the `gap`, `padding`, and `borderRadius` from your RSD `style` are missing. RN's `FlatList` does not accept an RSD style object directly; the styles need to be translated first
-1. Modify `src/components/FlatList/index.native.tsx` and use `compat.native` from `react-strict-dom` to translate the RSD `style` prop before passing it to RN's `FlatList` as `contentContainerStyle`
+2. Pass a `style` prop to `<FlatList>` with e.g. `display: 'flex'`, `backgroundColor`, `gap`, `padding`, and `borderRadius`
+   - Try using web-specific units like `px` or `rem`
+   - On web everything works as expected. But on native — some styles from your RSD `style` are missing. RN's `FlatList` does not accept an RSD style object directly; the styles (and units!) need to be translated first
+3. Modify `src/components/FlatList/index.native.tsx` and use `compat.native` from `react-strict-dom` to translate the RSD `style` prop before passing it to RN's `FlatList` as `contentContainerStyle`
    > **Hint:** `compat.native` is a helper that converts RSD style objects into React Native-compatible style objects. See the [docs](https://facebook.github.io/react-strict-dom/api/other/compat/) for usage.
 
 ### Exercise 5.4: Activity name input with focus ring
@@ -437,7 +452,7 @@ Add a text input for the activity name and style its focus state. This exposes a
 **TODOs**
 
 1. Add an `html.input` for the activity name and track its value in component state
-1. Style the focus ring with `outlineColor`, `outlineWidth`, `outlineStyle`, `outlineOffset` and `'::placeholder'`
+2. Style the focus ring with `outlineColor`, `outlineWidth`, `outlineStyle`, `outlineOffset` and `'::placeholder'`
    - Run on **web** — the ring appears when the field is focused
    - Run on **native** — the ring is gone. `outline*` CSS properties are not supported in react-strict-dom on native; this is a known limitation
 
@@ -450,3 +465,43 @@ Finally, wire up a submit button that's only enabled once the form is complete.
 1. Add an `html.button` at the bottom with the label "Save activity"
    - Disable the button and visually dim it (reduce `opacity`) until both a name has been entered and an activity type selected
    - On press, call `router.back()` to dismiss the modal
+
+## Section 6: Tooling
+
+In 2026, AI is a great companion when it comes to spinning up small, project-specific tools that simplify day-to-day development and catch errors before they reach production.
+
+### Exercise 6.1: AI-assisted ESLint plugin for `display: 'flex'`
+
+In this section we'll build tool with the help of AI: a custom ESLint plugin that surfaces a subtle styling bug specific to React Native cross-platform projects.
+
+In React Native, `flexDirection` defaults to `'column'`, while on the web (and in `react-strict-dom`) it defaults to `'row'`. Writing `display: 'flex'` without an explicit `flexDirection` is a common source of layout bugs that look correct on one platform and broken on the other. We'll use AI to scaffold a local ESLint plugin that warns whenever this pattern shows up in the codebase.
+
+**TODOs**
+
+1. Use your AI assistant of choice (Claude Code, Cursor, etc.) to scaffold a local ESLint plugin under `eslint-plugins/`. Prompt it to create a rule that:
+   - Inspects style objects passed to JSX `style` props, `StyleSheet.create({...})` calls, and `css.create({...})` calls from `react-strict-dom`
+   - Reports a warning whenever a style object contains `display: 'flex'` but does **not** also define `flexDirection`
+   - Includes a short message explaining the cross-platform default mismatch so the fix is obvious to the developer
+2. Wire the plugin into the project's ESLint configuration and add the rule at the `warn` level
+3. Run `npm run lint` and confirm the rule fires on existing `display: 'flex'` usages that are missing an explicit `flexDirection`
+
+### Exercise 6.2: AI-assisted react-navigation debugger overlay
+
+Debugging navigation bugs usually means scattering `console.log(navigation.getState())` calls across route files, then removing them before committing. A dedicated devtools overlay removes that friction: it shows the active route, the full navigation stack, and current screen params in real-time, directly on top of the running app. Ready-made tools for this exist, but they require extra setup — a local component runs identically on iOS, Android, and web with no configuration.
+
+This is a good task to hand off to an AI agent: the scope is tight, the output is a single component, and react-navigation exposes a stable API for reading state.
+
+**TODOs**
+
+1. Use your AI assistant of choice (Claude Code, Cursor, etc.) to scaffold a `NavigationDebugger` component at `src/components/NavigationDebugger.tsx`:
+   - Ask the agent to look up the available hooks and types in `node_modules/expo-router` and `node_modules/@react-navigation/core` to understand the navigation state shape and the correct subscription API before writing any code
+   - The component should accept a `navigationRef` prop (the return type of `useNavigationContainerRef`) and subscribe to state changes via `navigationRef.addListener('state', ...)`
+   - It should render as a small FAB in a corner of the screen; tapping it opens a panel that shows the current pathname, active segments, and the full route tree with the active route highlighted
+   - Add a second tab to the panel that shows the raw navigation state as formatted JSON — useful when the tree view isn't enough
+   - The component should not block touches on the rest of the screen when the panel is closed
+   - Wrap it in a `__DEV__` guard so it is compiled out of production builds
+
+2. Mount `<NavigationDebugger />` in `src/app/_layout.tsx` as a sibling to `<Stack>`:
+   - Call `useNavigationContainerRef()` at the top of the layout component and pass the ref to both the navigator and `<NavigationDebugger>` — this is the same ref expo-router uses internally, so state updates are immediate
+
+3. Navigate between several screens and confirm the overlay updates correctly — check that the route tree updates on every push and pop, and that the JSON tab shows the nested state structure
