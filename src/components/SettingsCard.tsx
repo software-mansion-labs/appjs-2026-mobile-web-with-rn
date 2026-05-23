@@ -18,7 +18,6 @@ export default function SettingsCard() {
           />
         }
         label="Profile"
-        onPress={() => {}}
       />
       <SettingRow
         icon={
@@ -29,7 +28,6 @@ export default function SettingsCard() {
           />
         }
         label="Notifications"
-        onPress={() => {}}
       />
       <SettingRow
         icon={
@@ -55,15 +53,12 @@ type SettingRowProps = {
   icon: ReactNode;
   label: string;
   rightComponent?: ReactNode;
-  onPress?: () => void;
 };
 
-function SettingRow({icon, label, rightComponent, onPress}: SettingRowProps) {
+function SettingRow({icon, label, rightComponent}: SettingRowProps) {
   return (
     <TouchableOpacity
       style={styles.row}
-      onPress={onPress}
-      disabled={!onPress}
     >
       <View style={styles.left}>
         {icon}
