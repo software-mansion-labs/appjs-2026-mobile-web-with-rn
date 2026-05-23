@@ -56,13 +56,15 @@ Here's the route setup we expect:
    1. `/settings/account` - account settings
    1. `/settings/notifications` - notification settings
 
-Now we need to add some basic navigation to be able to look at the activity and settings screens.
+Now we have something resembling a more real-life app.
+Next step is to add some basic navigation, so that we're able to look and navigate to new screens.
 
 **TODOs**
-!FIXME!: use `Link` from expo instead of Pressable
 
-1. Inside `<ActivityList />` component use `Pressable` to navigate user to `/activity/:activityId` route. Whenever a user clicks on a list item, they should see a single activity screen.
-1. Modify `SettingsCard` so that appropriate buttons navigate to `/settings/account` and `/settings/notifications`
+1. Inside `<ActivityList />` component use [`Link`](https://docs.expo.dev/versions/latest/sdk/router/link/) from `expo-router` to navigate user to `/activity/:activityId` route. Whenever a user clicks on a list item, they should see a single activity screen.
+   - On web, `Link` renders a real `<a href>` — users get right-click → "Open in new tab", hover URL preview, and proper accessibility for free.
+   - On native, `Link` is a tappable `Pressable` under the hood, so behavior matches what you would have written by hand.
+1. Modify `SettingsCard` so that the Profile and Notifications rows navigate to `/settings/account` and `/settings/notifications` using `Link`. The Units row can be left as-is.
 1. On web, it is very easy to modify the current URL via the browser bar. What happens when someone tries to access a non-existing activity id?  
     We should ensure that if activity id is missing or incorrect, the app will still work and display a useful message to the user. You can use existing `NotFoundMessage` component to achieve that.  
    **Note** that non-existing item data is different from non-existing route.  
@@ -73,9 +75,12 @@ Now we need to add some basic navigation to be able to look at the activity and 
    ```
 
 <details>
-<summary>Hint</summary>
+<summary>Hint — Link vs useRouter</summary>
 
-Use `useRouter` hook from `expo-router` for navigation between the views: https://docs.expo.dev/router/basics/navigation/
+`expo-router` gives you two complementary navigation primitives. Both make sense in different scenarios:
+
+- [`<Link href="/x">`](https://docs.expo.dev/versions/latest/sdk/router/link/) - declarative. Best for lists, sidebars, and any "tap-to-go-somewhere" UI. It compiles to `<a href>` on web.
+- [`useRouter()`](https://docs.expo.dev/router/basics/navigation/) - imperative. Use for `router.back()`, conditional/computed redirects, or navigation triggered by non-tap events (e.g. form-submit success). You will need this for later exercises.
 
 </details>
 
@@ -87,7 +92,7 @@ Mobile apps usually have a tab navigator at the bottom of the screen with anywhe
 
 1. Add a new screen `/src/app/you.tsx` — for now just render a placeholder `<Text>` saying "You" (we'll fill it in later)
 1. In the root layout, change the stack to a tab navigator with icons for `Home`, `You` and `Settings`.
-   - You can use [expo-vector-icons](https://docs.expo.dev/guides/icons/) to get icons for the tabs !FIXME! - perhaps use swm nano-icons
+   - You can use [expo-vector-icons](https://docs.expo.dev/guides/icons/) to get icons for the tabs.
 1. Settings tab has nested routes, right now each screen is displayed as a separate tab. Let's add a stack navigator inside settings directory to display all the nested routes in a single tab.
    - Create a new `_layout.tsx` file in `/src/app/settings` directory and render a stack navigator
 1. In a similar manner we need to group our "Home" screen `/` with `/activity/[activityId]` using another stack navigator, so that a single activity will be displayed under Home tab
@@ -95,7 +100,7 @@ Mobile apps usually have a tab navigator at the bottom of the screen with anywhe
    - Create a new `_layout.tsx` file in `/(home)` directory and render a stack navigator
    - Move `index.tsx` and the `activity` directory (both created in 1.1) inside `(home)`, then delete the originals from `src/app/` - expo-router will conflict if both `src/app/index.tsx` and `src/app/(home)/index.tsx` exist, since route groups are transparent and both resolve to `/`
 1. On web, especially on large screens, bottom tab navigator is not a good fit. Let's change it to a side-bar displayed on the left side of the screen.
-   - Edit `/src/components/SideBar.tsx` to display a side bar with the same icons as the tab navigator
+   - Edit `/src/components/SideBar.tsx` to display a sidebar with the same icons as the tab navigator. Use `Link` from `expo-router` for each sidebar item.
    - Display the `SideBar` component in the root layout conditionally based on the screen size and platform (use `useWindowDimensions` and `Platform` from `react-native`)
    - You might need to modify `tabBar` and `screenOptions.sceneStyle` props to account for the sidebar width
    - _An alternative_ approach is to use `sceneStyle.tabBarPosition: "left"` to display the tab bar on the left side of the screen but you have less control over the styling.

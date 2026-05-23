@@ -1,6 +1,6 @@
 import {View, Text, StyleSheet, TouchableOpacity, Switch} from 'react-native';
 import {Feather, FontAwesome5} from '@expo/vector-icons';
-import {useState} from 'react';
+import {ReactNode, useState} from 'react';
 
 export default function SettingsCard() {
   const [metricUnits, setMetricUnits] = useState(true);
@@ -50,8 +50,15 @@ export default function SettingsCard() {
     </View>
   );
 }
-// Todo Fix types
-function SettingRow({icon, label, rightComponent, onPress}: any) {
+
+type SettingRowProps = {
+  icon: ReactNode;
+  label: string;
+  rightComponent?: ReactNode;
+  onPress?: () => void;
+};
+
+function SettingRow({icon, label, rightComponent, onPress}: SettingRowProps) {
   return (
     <TouchableOpacity
       style={styles.row}

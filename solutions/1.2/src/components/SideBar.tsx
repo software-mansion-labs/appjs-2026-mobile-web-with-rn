@@ -1,5 +1,5 @@
-import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
-import {Route, useRouter} from 'expo-router';
+import {View, Text, StyleSheet} from 'react-native';
+import {Link, Route} from 'expo-router';
 import {FontAwesome} from '@expo/vector-icons';
 import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
 
@@ -18,17 +18,15 @@ const sideBarRoutes: SideBarRoute[] = [
 ];
 
 export default function SideBar({state}: BottomTabBarProps) {
-  const router = useRouter();
-
   return (
     <View style={styles.sidebar}>
       {sideBarRoutes.map((route, index) => {
         const isFocused = state.index === index;
 
         return (
-          <TouchableOpacity
+          <Link
             key={route.title}
-            onPress={() => router.navigate(route.url)}
+            href={route.url}
             style={[styles.tabItem, isFocused && styles.activeTab]}
           >
             <FontAwesome
@@ -38,7 +36,7 @@ export default function SideBar({state}: BottomTabBarProps) {
               style={{marginBottom: 4}}
             />
             <Text style={[styles.label, isFocused && styles.activeLabel]}>{route.title}</Text>
-          </TouchableOpacity>
+          </Link>
         );
       })}
     </View>

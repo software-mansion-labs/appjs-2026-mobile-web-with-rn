@@ -1,10 +1,9 @@
-import {View, Text, StyleSheet, TouchableOpacity, Switch} from 'react-native';
+import {View, Text, StyleSheet, Switch} from 'react-native';
 import {Feather, FontAwesome5} from '@expo/vector-icons';
-import {useState} from 'react';
-import {useRouter} from 'expo-router';
+import {ReactNode, useState} from 'react';
+import {Link, type Href} from 'expo-router';
 
 export default function SettingsCard() {
-  const router = useRouter();
   const [metricUnits, setMetricUnits] = useState(true);
 
   return (
@@ -19,7 +18,7 @@ export default function SettingsCard() {
           />
         }
         label="Edit Profile"
-        onPress={() => router.navigate('/settings/account')}
+        href="/settings/account"
       />
       <SettingRow
         icon={
@@ -30,7 +29,7 @@ export default function SettingsCard() {
           />
         }
         label="Notifications"
-        onPress={() => router.navigate('/settings/notifications')}
+        href="/settings/notifications"
       />
       <SettingRow
         icon={
@@ -52,20 +51,35 @@ export default function SettingsCard() {
   );
 }
 
-function SettingRow({icon, label, rightComponent, onPress}: any) {
-  return (
-    <TouchableOpacity
-      style={styles.row}
-      onPress={onPress}
-      disabled={!onPress}
-    >
+type SettingRowProps = {
+  icon: ReactNode;
+  label: string;
+  rightComponent?: ReactNode;
+  href?: Href;
+};
+
+function SettingRow({icon, label, rightComponent, href}: SettingRowProps) {
+  const content = (
+    <>
       <View style={styles.left}>
         {icon}
         <Text style={styles.label}>{label}</Text>
       </View>
       {rightComponent && <View>{rightComponent}</View>}
-    </TouchableOpacity>
+    </>
   );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        style={styles.row}
+      >
+        {content}
+      </Link>
+    );
+  }
+  return <View style={styles.row}>{content}</View>;
 }
 
 const styles = StyleSheet.create({
