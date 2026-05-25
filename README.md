@@ -459,3 +459,22 @@ Finally, wire up a submit button that's only enabled once the form is complete.
 1. Add an `html.button` at the bottom with the label "Save activity"
    - Disable the button and visually dim it (reduce `opacity`) until both a name has been entered and an activity type selected
    - On press, call `router.back()` to dismiss the modal
+
+## Section 6: Tooling
+
+In 2026, AI is a great companion when it comes to spinning up small, project-specific tools that simplify day-to-day development and catch errors before they reach production.
+
+### Exercise 6.1: AI-assisted ESLint plugin for `display: 'flex'`
+
+In this section we'll build tool with the help of AI: a custom ESLint plugin that surfaces a subtle styling bug specific to React Native cross-platform projects.
+
+In React Native, `flexDirection` defaults to `'column'`, while on the web (and in `react-strict-dom`) it defaults to `'row'`. Writing `display: 'flex'` without an explicit `flexDirection` is a common source of layout bugs that look correct on one platform and broken on the other. We'll use AI to scaffold a local ESLint plugin that warns whenever this pattern shows up in the codebase.
+
+**TODOs**
+
+1. Use your AI assistant of choice (Claude Code, Cursor, etc.) to scaffold a local ESLint plugin under `eslint-plugins/`. Prompt it to create a rule that:
+   - Inspects style objects passed to JSX `style` props, `StyleSheet.create({...})` calls, and `css.create({...})` calls from `react-strict-dom`
+   - Reports a warning whenever a style object contains `display: 'flex'` but does **not** also define `flexDirection`
+   - Includes a short message explaining the cross-platform default mismatch so the fix is obvious to the developer
+2. Wire the plugin into the project's ESLint configuration and add the rule at the `warn` level
+3. Run `npm run lint` and confirm the rule fires on existing `display: 'flex'` usages that are missing an explicit `flexDirection`
