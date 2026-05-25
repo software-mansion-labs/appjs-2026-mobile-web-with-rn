@@ -1,4 +1,4 @@
-import {FlatList} from 'react-native';
+import {FlatList, Pressable} from 'react-native';
 import {Link} from 'expo-router';
 import {getActivities} from '@/libs/data/dataRepository';
 import Activity from '@/components/activity/Activity';
@@ -10,8 +10,13 @@ export default function ActivityList() {
     <FlatList
       data={activities}
       renderItem={(activityData) => (
-        <Link href={`/activity/${activityData.item.activityId}`}>
-          <Activity activity={activityData.item} />
+        <Link
+          href={`/activity/${activityData.item.activityId}`}
+          asChild
+        >
+          <Pressable>
+            <Activity activity={activityData.item} />
+          </Pressable>
         </Link>
       )}
     />

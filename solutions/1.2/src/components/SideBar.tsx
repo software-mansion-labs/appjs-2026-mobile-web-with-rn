@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, Pressable} from 'react-native';
 import {Link, Route} from 'expo-router';
 import {FontAwesome} from '@expo/vector-icons';
 import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
@@ -27,15 +27,17 @@ export default function SideBar({state}: BottomTabBarProps) {
           <Link
             key={route.title}
             href={route.url}
-            style={[styles.tabItem, isFocused && styles.activeTab]}
+            asChild
           >
-            <FontAwesome
-              name={route.icon}
-              size={24}
-              color={isFocused ? '#FF5500' : '#666'}
-              style={{marginBottom: 4}}
-            />
-            <Text style={[styles.label, isFocused && styles.activeLabel]}>{route.title}</Text>
+            <Pressable style={StyleSheet.flatten([styles.tabItem, isFocused && styles.activeTab])}>
+              <FontAwesome
+                name={route.icon}
+                size={24}
+                color={isFocused ? '#FF5500' : '#666'}
+                style={{marginBottom: 4}}
+              />
+              <Text style={[styles.label, isFocused && styles.activeLabel]}>{route.title}</Text>
+            </Pressable>
           </Link>
         );
       })}
