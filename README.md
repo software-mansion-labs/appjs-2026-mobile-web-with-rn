@@ -388,7 +388,7 @@ Docs: https://www.unistyl.es/v3/references/breakpoints/
 
 </details>
 
-## Section 5: Universal styling with react-strict-dom
+## Section 5: Cross-platform interfaces with react-strict-dom
 
 [`react-strict-dom`](https://facebook.github.io/react-strict-dom/) lets you write web-standard JSX — `html.div`, `html.input`, `css.create` — that compiles to native views on iOS/Android and real DOM elements on web.
 
@@ -431,8 +431,9 @@ The data lives in `ACTIVITY_TYPES` at `src/libs/data/activityTypes.ts`, and two 
 **TODOs**
 
 1. Render the chip row in your screen using `<FlatList>` with `ActivityTypeItem` as the item, fed from `ACTIVITY_TYPES`
-2. Pass a `style` prop to `<FlatList>` with `display: 'flex'`, `backgroundColor`, `gap`, `padding`, and `borderRadius` for the chip row
-   - On web everything works as expected. But on native — the `gap`, `padding`, and `borderRadius` from your RSD `style` are missing. RN's `FlatList` does not accept an RSD style object directly; the styles need to be translated first
+2. Pass a `style` prop to `<FlatList>` with e.g. `display: 'flex'`, `backgroundColor`, `gap`, `padding`, and `borderRadius`
+   - Try using web-specific units like `px` or `rem`
+   - On web everything works as expected. But on native — some styles from your RSD `style` are missing. RN's `FlatList` does not accept an RSD style object directly; the styles (and units!) need to be translated first
 3. Modify `src/components/FlatList/index.native.tsx` and use `compat.native` from `react-strict-dom` to translate the RSD `style` prop before passing it to RN's `FlatList` as `contentContainerStyle`
    > **Hint:** `compat.native` is a helper that converts RSD style objects into React Native-compatible style objects. See the [docs](https://facebook.github.io/react-strict-dom/api/other/compat/) for usage.
 
