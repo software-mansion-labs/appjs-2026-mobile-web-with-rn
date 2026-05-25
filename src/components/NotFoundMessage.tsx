@@ -12,12 +12,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 24,
-  },
-  message: {
-    height: '100%',
-    display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  message: {
     fontSize: 24,
     fontWeight: 'bold',
   },
