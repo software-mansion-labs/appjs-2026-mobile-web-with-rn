@@ -32,13 +32,13 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 ## Section 1: Navigation basics
 
-Throughout this and upcoming exercises we will be using `expo-router`. While it may be useful or sometimes even required to write more custom code using `react-navigation` directly it takes much more time and work.
+Throughout this and upcoming exercises we will be using `expo-router`. While it may be useful or sometimes even required to write more custom code using `react-navigation` directly, it takes much more time and work.
 
 ### Exercise 1.1: Basic screens setup
 
-The initial Screen that a user will land in our app is `/src/app/index.tsx`.
+The initial screen that a user will land in our app is `/src/app/index.tsx`.
 
-Let's add some more screens. We want to add a dynamic screen which will accept an id and point to a specific activity. Also, we want some static screens for the Settings of the app.
+Let's add some more screens. We want to add a dynamic screen which will accept an id and point to a specific activity. Also, we want some static screens for the settings of the app.
 
 **TODOs**
 
@@ -294,7 +294,9 @@ Each of these libraries offers a slightly different API and approach to styling.
 The reference component lives at `src/components/SubscriptionTierCard.tsx` and uses plain `StyleSheet`.
 Design tokens are configured for each library (colors, spacing, radius) and should be used instead of raw values.
 Main goal of this exercise is to re-implement the same visuals and interactions using each library's recommended patterns, so you can compare the developer experience and APIs.
-You can find how `SubscriptionTierCard` is used in `src/app/you.tsx` - make sure to keep the same API (`SubscriptionTierCardProps`) for all three implementations so they are interchangeable.
+
+Start with adding `SubscriptionTierCard` to `src/app/(tabs)/you.tsx` so you have a reference to compare your implementations to.
+Notice that the card has three variants (Basic, Pro, Enterprise) with different colors, and an action button with hover and press states. On wider screens, the button changes position and size.
 
 ### Exercise 4.1: Tamagui
 
