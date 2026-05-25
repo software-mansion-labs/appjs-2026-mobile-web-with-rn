@@ -11,7 +11,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    maxWidth: 800,
+    maxWidth: 1000,
     flex: 1,
     justifyContent: 'center',
   },
