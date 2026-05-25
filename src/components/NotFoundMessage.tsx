@@ -14,6 +14,10 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   message: {
+    height: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
     fontSize: 24,
     fontWeight: 'bold',
   },
