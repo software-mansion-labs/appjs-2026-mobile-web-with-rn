@@ -1,5 +1,5 @@
 import Activity from '@/components/activity/Activity';
-import {useLocalSearchParams} from 'expo-router';
+import {useLocalSearchParams, Stack} from 'expo-router';
 import {ActivityId, getActivityById} from '@/libs/data/dataRepository';
 import NotFoundMessage from '@/components/NotFoundMessage';
 
@@ -12,5 +12,10 @@ export default function ActivityScreen() {
     return <NotFoundMessage />;
   }
 
-  return <Activity activity={activity} />;
+  return (
+    <>
+      <Stack.Screen options={{title: activity?.name ?? 'Not found'}} />
+      <Activity activity={activity} />
+    </>
+  );
 }
